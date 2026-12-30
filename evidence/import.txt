@@ -1,0 +1,5 @@
+wfp_markets_eth.csv: loaded=327 unchanged=0 rejected=0
+wfp_food_prices_eth.csv: loaded=66125 unchanged=0 rejected=0
+== second import
+wfp_markets_eth.csv: loaded=0 unchanged=327 rejected=0
+wfp_food_prices_eth.csv: loaded=0 unchanged=66125 rejected=0

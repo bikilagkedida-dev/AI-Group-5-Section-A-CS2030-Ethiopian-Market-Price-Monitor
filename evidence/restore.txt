@@ -1,0 +1,34 @@
+NOTICE:  database "market_monitor_restore" does not exist, skipping
+--- market_monitor
+       t       | count 
+---------------+-------
+ audit_log     |     1
+ commodity     |    96
+ market        |   327
+ monthly_price | 66125
+ observation   | 66125
+ review_case   |     1
+(6 rows)
+
+ case_id | obs_id | decision  | reviewer |          resolved_at          
+---------+--------+-----------+----------+-------------------------------
+       1 |  49118 | Follow up | reviewer | 2026-12-26 07:18:16.715615+00
+(1 row)
+
+--- market_monitor_restore
+       t       | count 
+---------------+-------
+ audit_log     |     1
+ commodity     |    96
+ market        |   327
+ monthly_price | 66125
+ observation   | 66125
+ review_case   |     1
+(6 rows)
+
+ case_id | obs_id | decision  | reviewer |          resolved_at          
+---------+--------+-----------+----------+-------------------------------
+       1 |  49118 | Follow up | reviewer | 2026-12-26 07:18:16.715615+00
+(1 row)
+
+RESTORE VERIFIED: outputs are identical

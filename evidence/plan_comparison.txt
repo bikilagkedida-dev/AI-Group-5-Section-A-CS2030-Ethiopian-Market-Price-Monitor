@@ -1,0 +1,72 @@
+psql:sql/05_explain.sql:3: NOTICE:  index "monthly_price_series" does not exist, skipping
+DROP INDEX
+ANALYZE
+===== BEFORE index
+                                                                                                                            QUERY PLAN                                                                                                                             
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=5429.06..5429.07 rows=1 width=36) (actual time=46.963..46.967 rows=12 loops=1)
+   Sort Key: a.month
+   Sort Method: quicksort  Memory: 25kB
+   ->  Nested Loop  (cost=0.00..5429.05 rows=1 width=36) (actual time=3.538..46.944 rows=12 loops=1)
+         Join Filter: (a.month = b.month)
+         Rows Removed by Join Filter: 900
+         ->  Seq Scan on monthly_price a  (cost=0.00..2879.75 rows=1 width=9) (actual time=1.966..4.093 rows=12 loops=1)
+               Filter: ((month >= '2025-01-01'::date) AND (month <= '2025-12-01'::date) AND (commodity_id = 108) AND (unit = '100 KG'::text) AND (pricetype = 'Retail'::text) AND (currency = 'ETB'::text) AND (priceflag = 'actual'::text) AND (market_id = 489))
+               Rows Removed by Filter: 66113
+         ->  Seq Scan on monthly_price b  (cost=0.00..2549.12 rows=14 width=9) (actual time=1.465..3.561 rows=76 loops=12)
+               Filter: ((market_id = 464) AND (commodity_id = 108) AND (unit = '100 KG'::text) AND (pricetype = 'Retail'::text) AND (currency = 'ETB'::text) AND (priceflag = 'actual'::text))
+               Rows Removed by Filter: 66049
+ Planning Time: 0.210 ms
+ Execution Time: 47.001 ms
+(14 rows)
+
+===== result before
+   month    |   diff   
+------------+----------
+ 2025-01-01 |   459.00
+ 2025-02-01 |  3289.00
+ 2025-03-01 |  5256.00
+ 2025-04-01 |  5406.00
+ 2025-05-01 |  6135.00
+ 2025-06-01 |  7268.00
+ 2025-07-01 |  1347.00
+ 2025-08-01 |   987.00
+ 2025-09-01 |   989.00
+ 2025-10-01 |  -578.00
+ 2025-11-01 | -2036.00
+ 2025-12-01 |  -597.00
+(12 rows)
+
+CREATE INDEX
+ANALYZE
+===== AFTER index
+                                                                 QUERY PLAN                                                                  
+---------------------------------------------------------------------------------------------------------------------------------------------
+ Nested Loop  (cost=0.83..16.92 rows=1 width=36) (actual time=0.037..0.056 rows=12 loops=1)
+   ->  Index Scan using monthly_price_series on monthly_price a  (cost=0.42..8.45 rows=1 width=9) (actual time=0.025..0.028 rows=12 loops=1)
+         Index Cond: ((commodity_id = 108) AND (market_id = 489) AND (month >= '2025-01-01'::date) AND (month <= '2025-12-01'::date))
+         Filter: ((unit = '100 KG'::text) AND (pricetype = 'Retail'::text) AND (currency = 'ETB'::text) AND (priceflag = 'actual'::text))
+   ->  Index Scan using monthly_price_series on monthly_price b  (cost=0.42..8.45 rows=1 width=9) (actual time=0.002..0.002 rows=1 loops=12)
+         Index Cond: ((commodity_id = 108) AND (market_id = 464) AND (month = a.month))
+         Filter: ((unit = '100 KG'::text) AND (pricetype = 'Retail'::text) AND (currency = 'ETB'::text) AND (priceflag = 'actual'::text))
+ Planning Time: 0.249 ms
+ Execution Time: 0.075 ms
+(9 rows)
+
+===== result after
+   month    |   diff   
+------------+----------
+ 2025-01-01 |   459.00
+ 2025-02-01 |  3289.00
+ 2025-03-01 |  5256.00
+ 2025-04-01 |  5406.00
+ 2025-05-01 |  6135.00
+ 2025-06-01 |  7268.00
+ 2025-07-01 |  1347.00
+ 2025-08-01 |   987.00
+ 2025-09-01 |   989.00
+ 2025-10-01 |  -578.00
+ 2025-11-01 | -2036.00
+ 2025-12-01 |  -597.00
+(12 rows)
+

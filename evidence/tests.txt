@@ -1,0 +1,29 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python
+cachedir: .pytest_cache
+rootdir: /home/claude/p
+plugins: platformdirs-4.13.0
+collecting ... collected 20 items
+
+tests/test_1_schema.py::test_constraints_reject_bad_data PASSED          [  5%]
+tests/test_2_import.py::test_import_rejects_bad_rows_and_is_repeatable PASSED [ 10%]
+tests/test_3_reports.py::test_history_and_excluded_show_missing_month PASSED [ 15%]
+tests/test_3_reports.py::test_changes_skip_non_consecutive_months PASSED [ 20%]
+tests/test_3_reports.py::test_coverage_lists_market_with_zero_months PASSED [ 25%]
+tests/test_4_group_rule.py::test_rule_normal PASSED                      [ 30%]
+tests/test_4_group_rule.py::test_rule_tie_is_not_larger PASSED           [ 35%]
+tests/test_4_group_rule.py::test_rule_missing_month_blocks_next_two PASSED [ 40%]
+tests/test_5_review.py::test_duplicate_filing_and_queue_order PASSED     [ 45%]
+tests/test_5_review.py::test_resolution_outside_app_is_audited_and_final PASSED [ 50%]
+tests/test_5_review.py::test_two_concurrent_resolutions PASSED           [ 55%]
+tests/test_5_review.py::test_failure_after_write_rolls_back PASSED       [ 60%]
+tests/test_6_access.py::test_forbidden[mp_analyst-INSERT INTO mp.review_case (obs_id, reason, priority) VALUES (1,'x','high')] PASSED [ 65%]
+tests/test_6_access.py::test_forbidden[mp_analyst-UPDATE mp.review_case SET status='resolved'] PASSED [ 70%]
+tests/test_6_access.py::test_forbidden[mp_reviewer-UPDATE mp.observation SET price = 1] PASSED [ 75%]
+tests/test_6_access.py::test_forbidden[mp_reviewer-DELETE FROM mp.observation] PASSED [ 80%]
+tests/test_6_access.py::test_forbidden[mp_reviewer-UPDATE mp.audit_log SET reviewer = 'x'] PASSED [ 85%]
+tests/test_6_access.py::test_forbidden[mp_reviewer-DELETE FROM mp.audit_log] PASSED [ 90%]
+tests/test_6_access.py::test_forbidden[mp_importer-UPDATE mp.observation SET price = 1] PASSED [ 95%]
+tests/test_6_access.py::test_reviewer_can_file_and_resolve PASSED        [100%]
+
+============================== 20 passed in 4.68s ==============================

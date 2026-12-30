@@ -1,0 +1,184 @@
+
+== 1_history (12 rows)
+month    price     priceflag  obs_ids  note
+2025-01  14459.00  actual     [47311]      
+2025-02  17289.00  actual     [48126]      
+2025-03  19256.00  actual     [48920]      
+2025-04  21706.00  actual     [49532]      
+2025-05  22135.00  actual     [50218]      
+2025-06  23268.00  actual     [51089]      
+2025-07  26347.00  actual     [51920]      
+2025-08  25987.00  actual     [52687]      
+2025-09  25989.00  actual     [53593]      
+2025-10  24422.00  actual     [54349]      
+2025-11  23964.00  actual     [55030]      
+2025-12  24403.00  actual     [55711]      
+
+== history Deder
+month    price     priceflag  obs_ids  note
+2025-01  14000.00  actual     [47481]      
+2025-02  14000.00  actual     [48339]      
+2025-03  14000.00  actual     [49118]      
+2025-04  16300.00  actual     [49732]      
+2025-05  16000.00  actual     [50419]      
+2025-06  16000.00  actual     [51274]      
+2025-07  25000.00  actual     [52101]      
+2025-08  25000.00  actual     [52854]      
+2025-09  25000.00  actual     [53713]      
+2025-10  25000.00  actual     [54467]      
+2025-11  26000.00  actual     [55147]      
+2025-12  25000.00  actual     [55874]      
+
+== 2_comparison (12 rows)
+month    price_a   price_b   difference  obs_ids         matched_months
+2025-01  14459.00  14000.00  459.00      [47311, 47481]  12            
+2025-02  17289.00  14000.00  3289.00     [48126, 48339]  12            
+2025-03  19256.00  14000.00  5256.00     [48920, 49118]  12            
+2025-04  21706.00  16300.00  5406.00     [49532, 49732]  12            
+2025-05  22135.00  16000.00  6135.00     [50218, 50419]  12            
+2025-06  23268.00  16000.00  7268.00     [51089, 51274]  12            
+2025-07  26347.00  25000.00  1347.00     [51920, 52101]  12            
+2025-08  25987.00  25000.00  987.00      [52687, 52854]  12            
+2025-09  25989.00  25000.00  989.00      [53593, 53713]  12            
+2025-10  24422.00  25000.00  -578.00     [54349, 54467]  12            
+2025-11  23964.00  26000.00  -2036.00    [55030, 55147]  12            
+2025-12  24403.00  25000.00  -597.00     [55711, 55874]  12            
+
+== 2b_excluded (0 rows)
+(no rows)
+
+== 3_changes (3 rows)
+market  prev_month  prev_price  month    price     change   change_pct  obs_ids       
+Ajeber  2025-01     14459.00    2025-02  17289.00  2830.00  19.6        [47311, 48126]
+Deder   2025-03     14000.00    2025-04  16300.00  2300.00  16.4        [49118, 49732]
+Deder   2025-06     16000.00    2025-07  25000.00  9000.00  56.3        [51274, 52101]
+
+== 4_coverage (109 rows)
+market_id  market                   admin1  months  months_in_range  actual  aggregate  actual_aggregate
+489        Ajeber                   Amhara  12      12               12      0          0               
+463        Beddenno                 Oromia  12      12               12      0          0               
+470        Bedessa                  Oromia  12      12               12      0          0               
+3077       Chiro                    Oromia  12      12               12      0          0               
+510        Debark                   Amhara  12      12               12      0          0               
+464        Deder                    Oromia  12      12               12      0          0               
+3667       Girawa                   Oromia  12      12               12      0          0               
+3076       Haromaya                 Oromia  12      12               12      0          0               
+3665       Mechara                  Oromia  12      12               12      0          0               
+467        Abomsa                   Amhara  0       12               0       0          0               
+10471      Adame                    Amhara  0       12               0       0          0               
+9868       Addi Arkay               Amhara  0       12               0       0          0               
+481        Ambo                     Oromia  0       12               0       0          0               
+10522      Amdework                 Amhara  0       12               0       0          0               
+10264      Arba                     Oromia  0       12               0       0          0               
+10271      Asebot                   Oromia  0       12               0       0          0               
+491        Assela                   Oromia  0       12               0       0          0               
+6520       Babile (E. HARERGE)      Oromia  0       12               0       0          0               
+10680      Babili                   Oromia  0       12               0       0          0               
+11360      Babo Gambel              Oromia  0       12               0       0          0               
+482        Baher Dar                Amhara  0       12               0       0          0               
+10263      Baka Kubi                Oromia  0       12               0       0          0               
+469        Bati                     Amhara  0       12               0       0          0               
+10274      Bisidimo                 Oromia  0       12               0       0          0               
+6166       Bistima                  Amhara  0       12               0       0          0               
+3080       Bitchena                 Amhara  0       12               0       0          0               
+10265      Boke Gudo                Oromia  0       12               0       0          0               
+10266      Boke Tiqo                Oromia  0       12               0       0          0               
+10275      Boko                     Oromia  0       12               0       0          0               
+11354      Boneya Boshe             Oromia  0       12               0       0          0               
+10270      Buraysa                  Oromia  0       12               0       0          0               
+503        Bure                     Amhara  0       12               0       0          0               
+10279      Chelenko                 Oromia  0       12               0       0          0               
+10819      Chilla                   Amhara  0       12               0       0          0               
+6536       Dabat                    Amhara  0       12               0       0          0               
+6537       Dara                     Amhara  0       12               0       0          0               
+10278      Dawe                     Oromia  0       12               0       0          0               
+504        Debre Birhan             Amhara  0       12               0       0          0               
+502        Debre Markos             Amhara  0       12               0       0          0               
+10470      Degan                    Amhara  0       12               0       0          0               
+3061       Dejen                    Amhara  0       12               0       0          0               
+471        Delo                     Oromia  0       12               0       0          0               
+11367      Delo Mena                Oromia  0       12               0       0          0               
+11364      Dera                     Oromia  0       12               0       0          0               
+514        Derashe                  Oromia  0       12               0       0          0               
+484        Dessie                   Amhara  0       12               0       0          0               
+11366      Dhidhesa                 Oromia  0       12               0       0          0               
+492        Ebinat                   Amhara  0       12               0       0          0               
+3063       Eteya                    Oromia  0       12               0       0          0               
+10276      Fachatu                  Oromia  0       12               0       0          0               
+10521      Fedis                    Oromia  0       12               0       0          0               
+7814       Flakit                   Amhara  0       12               0       0          0               
+10267      Gadullo                  Oromia  0       12               0       0          0               
+10463      Gela Matebiya            Amhara  0       12               0       0          0               
+3663       Ginnir                   Oromia  0       12               0       0          0               
+11355      Gobu Sayo                Oromia  0       12               0       0          0               
+3652       Gohatsiyon/GebreGuracha  Oromia  0       12               0       0          0               
+8255       Goljano                  Oromia  0       12               0       0          0               
+485        Gonder                   Amhara  0       12               0       0          0               
+515        Gordamole                Oromia  0       12               0       0          0               
+11353      Gura Dhamole             Oromia  0       12               0       0          0               
+3064       Harbu                    Amhara  0       12               0       0          0               
+11358      Haro Limu                Oromia  0       12               0       0          0               
+11363      Hidhabu Abote            Oromia  0       12               0       0          0               
+11361      Jargeda Jarte            Oromia  0       12               0       0          0               
+3069       Jiga                     Amhara  0       12               0       0          0               
+486        Jimma                    Oromia  0       12               0       0          0               
+11365      Jimma Town               Oromia  0       12               0       0          0               
+8258       Karsadula                Oromia  0       12               0       0          0               
+3065       Kemise                   Amhara  0       12               0       0          0               
+494        Kersa                    Oromia  0       12               0       0          0               
+10820      Keweziba                 Amhara  0       12               0       0          0               
+475        Kobo                     Amhara  0       12               0       0          0               
+10280      Kulubi                   Oromia  0       12               0       0          0               
+10277      Kurfa Chelle             Oromia  0       12               0       0          0               
+10262      Ljafara                  Oromia  0       12               0       0          0               
+3066       Masha                    Amhara  0       12               0       0          0               
+3067       Mersa                    Amhara  0       12               0       0          0               
+495        Merti                    Oromia  0       12               0       0          0               
+10268      Micheta                  Oromia  0       12               0       0          0               
+10272      Miesso                   Oromia  0       12               0       0          0               
+496        Mota                     Amhara  0       12               0       0          0               
+3654       Moyale                   Oromia  0       12               0       0          0               
+512        Nazareth                 Oromia  0       12               0       0          0               
+7813       Nefas Mewcha             Amhara  0       12               0       0          0               
+3660       Negele                   Oromia  0       12               0       0          0               
+499        Nekempt                  Oromia  0       12               0       0          0               
+10462      Qualisa                  Amhara  0       12               0       0          0               
+8247       Qubi                     Oromia  0       12               0       0          0               
+483        Robe                     Oromia  0       12               0       0          0               
+465        Robit                    Amhara  0       12               0       0          0               
+10269      Sakina                   Oromia  0       12               0       0          0               
+8248       Salahad                  Oromia  0       12               0       0          0               
+11359      Sasiga                   Oromia  0       12               0       0          0               
+3068       Segno Gebeya             Amhara  0       12               0       0          0               
+497        Sekota                   Amhara  0       12               0       0          0               
+10520      Shalla                   Oromia  0       12               0       0          0               
+488        Shashemene               Oromia  0       12               0       0          0               
+3070       Shewa Robit              Amhara  0       12               0       0          0               
+11356      Sibu Sire                Oromia  0       12               0       0          0               
+11357      Wayu Tuka                Oromia  0       12               0       0          0               
+10273      Weltane                  Oromia  0       12               0       0          0               
+11362      Wera Jarso               Oromia  0       12               0       0          0               
+6538       Woken                    Amhara  0       12               0       0          0               
+468        Wolenchiti               Oromia  0       12               0       0          0               
+500        Woliso                   Oromia  0       12               0       0          0               
+479        Yabelo                   Oromia  0       12               0       0          0               
+9867       Zarima                   Amhara  0       12               0       0          0               
+501        Ziway                    Oromia  0       12               0       0          0               
+
+== 5_group_rule (5 rows)
+month    price_a   price_b   gap      gap_1_before  gap_2_before  obs_ids       
+2025-03  19256.00  14000.00  5256.00  3289.00       459.00        [48920, 49118]
+2025-04  21706.00  16300.00  5406.00  5256.00       3289.00       [49532, 49732]
+2025-05  22135.00  16000.00  6135.00  5406.00       5256.00       [50218, 50419]
+2025-06  23268.00  16000.00  7268.00  6135.00       5406.00       [51089, 51274]
+2025-11  23964.00  26000.00  2036.00  578.00        989.00        [55030, 55147]
+[48920, 49118]
+
+opened 1 True ; again (1, False)
+case_id  priority  obs_id  reason                                                                                                         filed_by  filed_at                        
+1        high      49118   DEMO: March 2025 gap 5256 ETB; Deder price stayed 14000 ETB Jan-Mar while Ajeber rose. Check the Deder value.  reviewer  2026-12-26 07:18:16.710850+00:00
+True
+case_id  status    decision   market  obs_date    price  reason                                                                                                         resolution_reason                                                                   resolved_by  is_test
+1        resolved  Follow up  Deder   2025-03-15  14000  DEMO: March 2025 gap 5256 ETB; Deder price stayed 14000 ETB Jan-Mar while Ajeber rose. Check the Deder value.  DEMO: value is flagged actual but unchanged for 3 months; confirm with the source.  reviewer     True   
+analyst: permission denied for table review_case
+reviewer: permission denied for table observation

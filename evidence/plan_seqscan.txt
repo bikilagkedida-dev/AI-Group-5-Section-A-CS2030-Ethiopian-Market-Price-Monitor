@@ -1,0 +1,18 @@
+                                                                        QUERY PLAN                                                                         
+-----------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=55.85..55.91 rows=4 width=12) (actual time=0.272..0.314 rows=109 loops=1)
+   Group Key: k.market_id
+   ->  Sort  (cost=55.85..55.86 rows=4 width=8) (actual time=0.265..0.274 rows=208 loops=1)
+         Sort Key: k.market_id, p.month
+         Sort Method: quicksort  Memory: 31kB
+         ->  Nested Loop Left Join  (cost=0.42..55.81 rows=4 width=8) (actual time=0.025..0.226 rows=208 loops=1)
+               ->  Seq Scan on market k  (cost=0.00..14.88 rows=4 width=4) (actual time=0.008..0.067 rows=109 loops=1)
+                     Filter: (admin1 = ANY ('{Amhara,Oromia}'::text[]))
+                     Rows Removed by Filter: 218
+               ->  Index Scan using monthly_price_series on monthly_price p  (cost=0.42..10.22 rows=1 width=8) (actual time=0.001..0.001 rows=1 loops=109)
+                     Index Cond: ((commodity_id = 108) AND (market_id = k.market_id) AND (month >= '2025-01-01'::date) AND (month <= '2025-12-01'::date))
+                     Filter: (priceflag = 'actual'::text)
+ Planning Time: 0.473 ms
+ Execution Time: 0.384 ms
+(14 rows)
+
